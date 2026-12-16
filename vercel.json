@@ -1,8 +1,7 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/index", "destination": "/", "permanent": true },
-    {
+    { "source": "/index", "destination": "/", "permanent": true },    {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "betterfuturepod.com" }],
       "destination": "https://betterfuture.media/podcast",
