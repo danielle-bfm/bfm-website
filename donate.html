@@ -275,27 +275,42 @@
       font-style: normal;
     }
 
+    .about-content::before { display: none; } /* no star watermark on this page */
+
     /* ─── DONATE ─────────────────────────────────────────────── */
     .donate-body {
-      padding: 15px 6% 96px;
-      max-width: 1200px;
+      padding: 24px 6% 110px;
+      max-width: 1460px;
       margin: 0 auto;
       position: relative;
       z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(48px, 7vw, 120px);
+      align-items: center;
     }
-    .donate-title {
-      font-family: 'Gracio', serif;
-      font-weight: normal;
-      font-size: clamp(48px, 7vw, 96px);
-      line-height: 1;
-      letter-spacing: -0.01em;
-      text-transform: uppercase;
-      color: var(--brown);
-      margin-bottom: 40px;
+    .donate-letter { max-width: 670px; }
+    .donate-logo { width: min(590px, 100%); height: auto; margin-bottom: 56px; }
+    .donate-letter p {
+      font-family: 'CraftedCalm', sans-serif;
+      font-size: 24px;
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+      color: var(--near-black);
+      margin-bottom: 34px;
     }
-    .donate-form {
-      max-width: 460px;
-      min-height: 480px; /* holds space while Raisely's form loads */
+    .donate-letter .donate-signoff { margin-bottom: 14px; }
+    .donate-signature { width: 136px; height: auto; }
+    .donate-side { width: 100%; max-width: 440px; justify-self: center; }
+    .donate-form { min-height: 480px; /* holds space while Raisely's form loads */ }
+    .donate-tax {
+      font-family: 'SpaceMono', monospace;
+      font-size: 15px;
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+      text-align: center;
+      color: var(--near-black);
+      margin-top: 8px;
     }
 
     /* ─── FOOTER ─────────────────────────────────────────────── */
@@ -350,8 +365,12 @@
       .nav-hamburger    { display: flex; }
 
       .about-body { padding: 40px 24px 60px; }
-      .donate-body { padding: 32px 20px 64px; }
-      .donate-title { margin-bottom: 28px; }
+      .donate-body { grid-template-columns: 1fr; row-gap: 48px; padding: 24px 20px 64px; }
+      .donate-logo { margin-bottom: 36px; }
+      .donate-letter p { font-size: 19px; margin-bottom: 26px; }
+      .donate-letter .donate-signoff { margin-bottom: 10px; }
+      .donate-signature { width: 110px; }
+      .donate-tax { font-size: 13px; }
       .about-body p { text-align: justify; font-size: 20px; }
       .torn-transition-about { margin-top: calc(-20vw + 5px); }
       .about-body::before { display: none; }
@@ -428,9 +447,18 @@
   <!-- DONATE CONTENT -->
   <div class="about-content">
     <main class="donate-body">
-      <h1 class="donate-title">Donate</h1>
-      <div class="donate-form">
-        <div class="raisely-donate" data-campaign-path="better-future-media" data-profile="" data-width="100%" data-height="800"><script src="https://cdn.raisely.com/v3/public/embed.js"></script></div>
+      <div class="donate-letter">
+        <h1><img class="donate-logo" src="/images/donate/bfm-logo.svg" alt="Better Future Media" width="2240" height="372"></h1>
+        <p>Thank you very much for supporting Better Future Media. Your contribution goes directly into making more content that challenges dominant, unjust narratives – and tells stories of communities building the better future we know is possible.</p>
+        <p class="donate-signoff">With gratitude,<br>Michael Mezzatesta</p>
+        <img class="donate-signature" src="/images/donate/signature.png" alt="Michael Mezzatesta’s signature" width="208" height="188">
+      </div>
+      <div class="donate-side">
+        <div class="donate-form">
+          <div class="raisely-donate" data-campaign-path="better-future-media" data-profile="" data-width="100%" data-height="800"><script src="https://cdn.raisely.com/v3/public/embed.js"></script></div>
+        </div>
+        <p class="donate-tax">Donations to Better Future Media are tax deductible for U.S. donors via Possibility Labs (EIN 85-3989363).</p>
+        <p class="donate-tax">We’ll send you a tax receipt for your donation.</p>
       </div>
     </main>
   </div>
