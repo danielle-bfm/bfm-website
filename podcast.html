@@ -466,7 +466,9 @@
     <!-- ═══ LATEST EPISODES ═══ -->
     <section class="episodes" id="episodes">
       <h2 class="display h-section">Latest<br>Episodes</h2>
-      <!-- To update: copy each episode ID from its open.spotify.com/episode/<ID> link -->
+      <!-- Loaded automatically from /api/latest-episodes (Spotify). These three are the
+           fallback shown if that request fails: update them occasionally by copying
+           each episode ID from its open.spotify.com/episode/<ID> link. -->
       <div class="episodes__list">
         <iframe title="Spotify: The Age of Abandonment, and How to Escape It — Anand Giridharadas" src="https://open.spotify.com/embed/episode/0Eu2Ta6TT87rWiALWSKK0H?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         <iframe title="Spotify: How to Build an Anti-Fascist Economy — Isabella Weber" src="https://open.spotify.com/embed/episode/5SzScBScVXI28pevlMNLqu?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
@@ -566,6 +568,22 @@
       nav.classList.remove('is-open');
       toggle.setAttribute('aria-expanded', 'false');
     }));
+
+    // Swap the fallback episode embeds for the newest ones from Spotify.
+    fetch('/api/latest-episodes')
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(({ episodes }) => {
+        if (!episodes || !episodes.length) return;
+        const list = document.querySelector('.episodes__list');
+        const template = list.querySelector('iframe');
+        list.replaceChildren(...episodes.map(ep => {
+          const frame = template.cloneNode(false);
+          frame.title = `Spotify: ${ep.name}`;
+          frame.src = `https://open.spotify.com/embed/episode/${encodeURIComponent(ep.id)}?utm_source=generator`;
+          return frame;
+        }));
+      })
+      .catch(() => { /* keep the fallback embeds */ });
   </script>
   <script type="module">
     import { inject } from '/analytics.mjs';
