@@ -213,9 +213,10 @@
     }
     .awards__viewport:hover .awards__track { animation-play-state: paused; }
     .awards__list { flex: none; display: flex; align-items: center; padding: 0; margin: 0; list-style: none; }
-    /* Each badge carries its own trailing space (not gap/padding) so both copies are
-       exactly the same width in every browser and the loop seam stays even. */
-    .awards__list li { flex: 0 0 var(--slot); margin-right: var(--gap); display: flex; justify-content: center; }
+    /* Each badge sits centred in a fixed-width cell that already includes the spacing
+       (no gap, margin or padding). A plain width is the one thing every browser counts
+       when sizing the list, so both copies are identical and the loop seam stays even. */
+    .awards__list li { flex: none; width: calc(var(--slot) + var(--gap)); display: flex; justify-content: center; }
     .awards__list img { display: block; height: calc(var(--badge-h) * var(--s, 1)); width: auto; max-width: 100%; }
     @keyframes awards-scroll { to { transform: translateX(-50%); } }
 
@@ -223,7 +224,6 @@
       .awards__viewport { -webkit-mask-image: none; mask-image: none; }
       .awards__track { animation: none; width: auto; }
       .awards__list { flex-wrap: wrap; justify-content: center; row-gap: 28px; padding: 0 var(--gutter); }
-      .awards__list li { margin: 0 calc(var(--gap) / 2); }
       .awards__list[aria-hidden="true"] { display: none; }
     }
 
