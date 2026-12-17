@@ -188,6 +188,42 @@
     .episodes__list { display: grid; gap: 44px; margin: 60px -18px 0 -12px; }
     .episodes__list iframe { display: block; width: 100%; height: 352px; border: 0; border-radius: 12px; }
 
+    /* ─── AWARDS BANNER ───────────────────────────────── */
+    .awards {
+      position: relative;
+      isolation: isolate;
+      --badge-h: 100px;  /* laurel height; --s per image keeps the artwork's relative scale */
+      --slot: 210px;     /* every badge gets the same-width slot, so spacing is even */
+      --gap: 48px;
+      padding: 28px 0;
+      background: #000;
+      overflow: hidden;
+    }
+    .awards::before { /* grain */
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: .12; mix-blend-mode: screen; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .awards__viewport {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    }
+    .awards__track {
+      display: flex; width: max-content;
+      animation: awards-scroll 48s linear infinite;
+    }
+    .awards__viewport:hover .awards__track { animation-play-state: paused; }
+    .awards__list { display: flex; align-items: center; gap: var(--gap); padding: 0 var(--gap) 0 0; margin: 0; list-style: none; }
+    .awards__list li { flex: 0 0 var(--slot); display: flex; justify-content: center; }
+    .awards__list img { display: block; height: calc(var(--badge-h) * var(--s, 1)); width: auto; max-width: 100%; }
+    @keyframes awards-scroll { to { transform: translateX(-50%); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .awards__viewport { -webkit-mask-image: none; mask-image: none; }
+      .awards__track { animation: none; width: auto; }
+      .awards__list { flex-wrap: wrap; justify-content: center; row-gap: 28px; padding: 0 var(--gutter); }
+      .awards__list[aria-hidden="true"] { display: none; }
+    }
+
     /* ─── THE SHOW ────────────────────────────────────── */
     .show {
       padding: 140px var(--gutter) 176px;
@@ -371,6 +407,7 @@
       .ticker__item::after { width: 10px; height: 10px; margin: 0 24px; }
 
       .episodes { padding: 64px 20px 80px; }
+      .awards { --badge-h: 70px; --slot: 148px; --gap: 32px; padding: 20px 0; }
       .episodes__list { margin: 36px 0 0; gap: 20px; }
 
       .show { padding: 72px 20px 88px; }
@@ -469,9 +506,36 @@
       <!-- Updated by scripts/update-latest-episodes.mjs (run on a schedule). To edit by
            hand: copy each episode ID from its open.spotify.com/episode/<ID> link. -->
       <div class="episodes__list">
-        <iframe title="Spotify: Why Capitalism Can't Be &quot;Green&quot; | Thea Riofrancos on Mining &amp; Extraction (023)" src="https://open.spotify.com/embed/episode/4JxNSddvBhtpJ8QLzAuc9U?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        <iframe title="Spotify: The Age of Abandonment, and How to Escape It — Anand Giridharadas" src="https://open.spotify.com/embed/episode/0Eu2Ta6TT87rWiALWSKK0H?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        <iframe title="Spotify: How to Build an Anti-Fascist Economy — Isabella Weber" src="https://open.spotify.com/embed/episode/5SzScBScVXI28pevlMNLqu?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <iframe title="Spotify: Why Capitalism Can't Be &quot;Green&quot; | Thea Riofrancos on Mining &amp; Extraction (023)" src="https://open.spotify.com/embed/episode/4JxNSddvBhtpJ8QLzAuc9U?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" decoding="async"></iframe>
+        <iframe title="Spotify: The Age of Abandonment, and How to Escape It — Anand Giridharadas" src="https://open.spotify.com/embed/episode/0Eu2Ta6TT87rWiALWSKK0H?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" decoding="async"></iframe>
+        <iframe title="Spotify: How to Build an Anti-Fascist Economy — Isabella Weber" src="https://open.spotify.com/embed/episode/5SzScBScVXI28pevlMNLqu?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" decoding="async"></iframe>
+      </div>
+    </section>
+
+    <!-- ═══ AWARDS BANNER ═══ -->
+    <!-- To add an award: put a white-on-transparent PNG in images/awards/ and add it to BOTH lists. -->
+    <section class="awards" aria-label="Awards">
+      <div class="awards__viewport">
+        <div class="awards__track">
+          <ul class="awards__list">
+            <li><img src="images/awards/signal-best-video-podcast-host-gold.png" alt="Signal Awards Gold: Best Video Podcast Host" width="606" height="300" decoding="async"></li>
+            <li><img src="images/awards/signal-sustainability-environment-silver.png" alt="Signal Awards Silver: Sustainability &amp; Environment" width="606" height="300" decoding="async"></li>
+            <li><img src="images/awards/signal-sustainability-environment-listeners-choice.png" alt="Signal Awards Listener’s Choice: Sustainability &amp; Environment" width="606" height="300" decoding="async"></li>
+            <li><img src="images/awards/signal-activism-public-service-social-impact-silver.png" alt="Signal Awards Silver: Activism, Public Service &amp; Social Impact" width="606" height="300" decoding="async"></li>
+            <li><img src="images/awards/anthem-sustainability-environment-climate-silver.png" alt="Anthem Awards Silver: Podcast Show in Sustainability, Environment &amp; Climate" width="560" height="300" style="--s:1.08" decoding="async"></li>
+            <li><img src="images/awards/shorty-impact-podcast-bronze.png" alt="Shorty Impact Awards Bronze: Podcast" width="537" height="300" style="--s:1.13" decoding="async"></li>
+            <li><img src="images/awards/shorty-impact-other-causes-silver.png" alt="Shorty Impact Awards Silver: Other Causes" width="515" height="300" style="--s:1.17" decoding="async"></li>
+          </ul>
+          <ul class="awards__list" aria-hidden="true">
+            <li><img src="images/awards/signal-best-video-podcast-host-gold.png" alt="" width="606" height="300" decoding="async"></li>
+            <li><img src="images/awards/signal-sustainability-environment-silver.png" alt="" width="606" height="300" decoding="async"></li>
+            <li><img src="images/awards/signal-sustainability-environment-listeners-choice.png" alt="" width="606" height="300" decoding="async"></li>
+            <li><img src="images/awards/signal-activism-public-service-social-impact-silver.png" alt="" width="606" height="300" decoding="async"></li>
+            <li><img src="images/awards/anthem-sustainability-environment-climate-silver.png" alt="" width="560" height="300" style="--s:1.08" decoding="async"></li>
+            <li><img src="images/awards/shorty-impact-podcast-bronze.png" alt="" width="537" height="300" style="--s:1.13" decoding="async"></li>
+            <li><img src="images/awards/shorty-impact-other-causes-silver.png" alt="" width="515" height="300" style="--s:1.17" decoding="async"></li>
+          </ul>
+        </div>
       </div>
     </section>
 

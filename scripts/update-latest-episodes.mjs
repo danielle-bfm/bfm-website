@@ -78,8 +78,19 @@ if (frames.some((f) => f.id === newest.id)) {
 }
 
 // Cross-check against Apple: the page should show the newest three, in order.
+// Apple's lookup can lag Spotify by a day or two, so the page may start with
+// up to MAX_APPLE_LAG episodes Apple doesn't list yet; after those, the two
+// lists must line up. Apple's newest missing from the page means a gap.
+const MAX_APPLE_LAG = 2;
 const apple = await newestOnApple();
-const mismatch = apple.some((name, i) => !episodes[i] || key(episodes[i].name) !== key(name));
+const offset = episodes.findIndex((e) => key(e.name) === key(apple[0] ?? ''));
+const mismatch =
+  offset < 0 ||
+  offset > MAX_APPLE_LAG ||
+  episodes.slice(offset).some((e, i) => apple[i] !== undefined && key(e.name) !== key(apple[i]));
+if (!mismatch && offset > 0) {
+  console.log(`NOTE: Apple Podcasts doesn't list the newest ${offset} episode(s) yet; the rest match.`);
+}
 if (mismatch) {
   exitCode = 2;
   console.log('NEEDS ATTENTION: page does not match Apple Podcasts\' newest episodes.');
