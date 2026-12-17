@@ -44,7 +44,10 @@ module.exports = async function handler(req, res) {
       `https://api.spotify.com/v1/shows/${SHOW_ID}/episodes?market=US&limit=${COUNT}`,
       { headers: { Authorization: `Bearer ${token}` } }
     );
-    if (!response.ok) throw new Error(`Spotify episodes request failed (${response.status})`);
+    if (!response.ok) {
+      const detail = await response.text().catch(() => '');
+      throw new Error(`Spotify episodes request failed (${response.status}): ${detail.slice(0, 300)}`);
+    }
 
     const data = await response.json();
     const episodes = (data.items || [])
