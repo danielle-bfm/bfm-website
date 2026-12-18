@@ -69,7 +69,7 @@ if (frames.some((f) => f.id === newest.id)) {
     const indent = listMatch[2].match(/\n(\s*)<iframe/)?.[1] ?? '        ';
     const body = episodes
       .map((ep) =>
-        `\n${indent}<iframe title="Spotify: ${escapeAttr(ep.name)}" src="https://open.spotify.com/embed/episode/${ep.id}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`
+        `\n${indent}<iframe title="Spotify: ${escapeAttr(ep.name)}" src="https://open.spotify.com/embed/episode/${ep.id}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" decoding="async"></iframe>`
       )
       .join('');
     fs.writeFileSync(PAGE, html.replace(listMatch[0], listMatch[1] + body + listMatch[3]));
