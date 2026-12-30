@@ -295,15 +295,19 @@
       margin: 0 auto 28px;
     }
     .footer-email {
-      display: inline-block;
-      font-family: 'Gracio', serif;
-      font-size: 48px;
-      line-height: 1.0;
-      color: #B9D3D9;
-      letter-spacing: 0.02em;
-      text-decoration: none;
+      display: block;
+      width: 100%;
+      max-width: 782px;
+      margin: 0 auto;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
     }
-    .footer-email:hover { opacity: 0.75; }
+    .footer-email img { display: block; width: 100%; height: auto; }
+    .footer-email:hover { transform: translateY(-3px); opacity: 0.75; }
+    .footer-email:active { transform: translateY(0) scale(0.985); opacity: 0.6; }
+    .footer-email:focus-visible {
+      outline: 3px solid #B9D3D9;
+      outline-offset: 12px;
+    }
     .footer-social-icons {
       display: none;
       justify-content: center;
@@ -334,7 +338,6 @@
       .about-body::before { display: none; }
       footer { padding: 48px 24px 56px; }
       .footer-text { font-size: 18px; }
-      .footer-email { font-size: 18px; }
       .footer-social-icons { display: flex; }
     }
   </style>
@@ -414,7 +417,9 @@
   <!-- FOOTER -->
   <footer>
     <p class="footer-text" data-content="footer_text">Whether you're a collaborator with a story worth telling, someone who wants to support our work, or just wants to connect — we'd love to hear from you.</p>
-    <a class="footer-email" href="mailto:hi@betterfuture.media">HI@BETTERFUTURE.MEDIA</a>
+    <a class="footer-email" href="mailto:hi@betterfuture.media">
+      <img src="images/hi-email.svg" width="1528" height="73" alt="Email hi@betterfuture.media">
+    </a>
     <div class="footer-social-icons">
       <a href="https://www.instagram.com/betterfuture.media/" target="_blank" rel="noopener" aria-label="Instagram">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
